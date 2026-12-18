@@ -70,7 +70,7 @@ for t in TTAGS:
 jobs = []
 for cat, ci in cats.items():
     t0 = ci["cardtag"]; CARDDIR, BKG = CD(t0), BK(t0)
-    P, NORM = f"pdfindex_hgg_{cat}_13TeV", f"CMS_hgg_{cat}_13TeV_bkgshape_norm"
+    P, NORM = f"pdfindex_hgg_{cat}_13TeV", f"shapeBkg_bkg_mass_{cat}__norm"
     abs_card(t0, f"{CARDDIR}/Datacard_2016-2025_{cat}.txt", f"{OUT}/ws/{cat}.txt")
     sh(f"text2workspace.py {OUT}/ws/{cat}.txt -m 125 -o {OUT}/ws/{cat}.root", f"{OUT}/ws/t2w_{cat}.log")
     rc = rexp(f"{OUT}/ws/{cat}.root", cat)
